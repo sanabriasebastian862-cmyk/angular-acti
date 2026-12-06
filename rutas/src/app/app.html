@@ -1,0 +1,84 @@
+
+<h1>Registro de rutas de transporte</h1>
+
+<h2>Registrar ruta</h2>
+
+<label>Nombre de la ruta:</label>
+
+<input
+  type="text"
+  [(ngModel)]="nombre"
+  name="nombre"
+>
+
+<br><br>
+
+<label>Distancia en kilómetros:</label>
+
+<input
+  type="number"
+  [(ngModel)]="distancia"
+  name="distancia"
+>
+
+<br><br>
+
+<label>Turno:</label>
+
+<select [(ngModel)]="turno" name="turno">
+
+  <option value="">Seleccione un turno</option>
+
+  @for (t of turnos; track t) {
+    <option [value]="t">{{ t }}</option>
+  }
+
+</select>
+
+<br><br>
+
+<button (click)="registrar()">
+  Registrar
+</button>
+
+@if (mensaje !== '') {
+  <p>{{ mensaje }}</p>
+}
+
+<hr>
+
+<h2>Lista de rutas</h2>
+
+@if (rutas.length === 0) {
+  <p>No hay registros disponibles</p>
+}
+
+@for (ruta of rutas; track ruta.id) {
+
+  <h3>{{ ruta.nombre }}</h3>
+
+  <p>Distancia: {{ ruta.distancia }} km</p>
+
+  <p>Turno: {{ ruta.turno }}</p>
+
+  @if (ruta.distancia >= 20) {
+    <p>Ruta larga</p>
+  } @else {
+    <p>Ruta corta</p>
+  }
+
+  <button (click)="eliminar(ruta.id)">
+    Eliminar
+  </button>
+
+  <hr>
+
+}
+
+<h2>Resumen</h2>
+
+<p>Total de rutas: {{ total }}</p>
+
+<p>Ruta larga: {{ rutaLarga }}</p>
+
+<p>Ruta corta: {{ rutaCorta }}</p>

@@ -1,0 +1,119 @@
+
+<div class="contenedor">
+
+  <h1>🌱 Vivero SENA</h1>
+  <p>Sistema de registro de plantas</p>
+
+  <h2>Registrar planta</h2>
+
+  <div class="formulario">
+
+    <label>Nombre de la planta</label>
+    <input
+      type="text"
+      [(ngModel)]="nombre"
+      placeholder="Ej: Rosa"
+    >
+
+    <label>Altura en centímetros</label>
+    <input
+      type="number"
+      [(ngModel)]="altura"
+      placeholder="Ej: 45"
+    >
+
+    <label>Tipo de planta</label>
+    <select [(ngModel)]="tipo">
+      <option value="">Seleccione un tipo</option>
+
+      @for (opcion of opciones; track opcion) {
+        <option [value]="opcion">
+          {{ opcion }}
+        </option>
+      }
+    </select>
+
+    <button (click)="registrar()">
+      Registrar planta
+    </button>
+
+    @if (error !== '') {
+      <p class="error">{{ error }}</p>
+    }
+
+  </div>
+
+  <h2>Listado de plantas</h2>
+
+  @if (plantas.length === 0) {
+
+    <p class="vacio">No hay registros disponibles</p>
+
+  } @else {
+
+    <div class="listado">
+
+      @for (planta of plantas; track planta.id) {
+
+        <div class="tarjeta">
+
+          <h3>{{ planta.nombre }}</h3>
+
+          <p>
+            <strong>Altura:</strong>
+            {{ planta.altura }} cm
+          </p>
+
+          <p>
+            <strong>Tipo:</strong>
+            {{ planta.tipo }}
+          </p>
+
+          <p>
+            <strong>Clasificación:</strong>
+
+            @if (planta.altura >= 30) {
+              <span class="alta">Planta alta</span>
+            } @else {
+              <span class="baja">Planta baja</span>
+            }
+
+          </p>
+
+          <button
+            class="eliminar"
+            (click)="eliminar(planta.id)"
+          >
+            Eliminar
+          </button>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+  <h2>Resumen del inventario</h2>
+
+  <div class="resumen">
+
+    <div>
+      <h3>{{ total }}</h3>
+      <p>Total de plantas</p>
+    </div>
+
+    <div>
+      <h3>{{ altas }}</h3>
+      <p>Plantas altas</p>
+    </div>
+
+    <div>
+      <h3>{{ bajas }}</h3>
+      <p>Plantas bajas</p>
+    </div>
+
+  </div>
+
+</div>

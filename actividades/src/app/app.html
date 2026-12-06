@@ -1,0 +1,124 @@
+<main class="container">
+  <header class="header">
+    <p class="header-eyebrow">Coordinación de Actividades Culturales</p>
+    <h1>Registro de Talleres Culturales</h1>
+    <p class="header-subtitle">
+      Administra la oferta de talleres, clasifica su capacidad y gestiona los cupos disponibles.
+    </p>
+  </header>
+
+  <section class="card" aria-labelledby="titulo-formulario">
+    <h2 id="titulo-formulario">Nuevo taller</h2>
+
+    <form class="form-grid" (ngSubmit)="registrarTaller()" novalidate>
+      <div class="field">
+        <label for="nombre">Nombre del taller</label>
+        <input
+          id="nombre"
+          name="nombre"
+          type="text"
+          [(ngModel)]="nombre"
+          placeholder="Ej. Percusión"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="field">
+        <label for="cupos">Número de cupos</label>
+        <input
+          id="cupos"
+          name="cupos"
+          type="number"
+          [(ngModel)]="cupos"
+          placeholder="Ej. 30"
+        />
+      </div>
+
+      <div class="field">
+        <label for="categoria">Categoría</label>
+        <select id="categoria" name="categoria" [(ngModel)]="categoria">
+          <option value="">Seleccione una categoría</option>
+          @for (cat of categorias; track cat) {
+            <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Registrar taller</button>
+      </div>
+    </form>
+
+    @if (mensajeError) {
+      <p class="alert-error" role="alert">{{ mensajeError }}</p>
+    }
+  </section>
+
+  <section class="card" aria-labelledby="titulo-listado">
+    <div class="section-header">
+      <h2 id="titulo-listado">Talleres registrados</h2>
+      <span class="threshold-note">Umbral de capacidad alta: {{ umbralCapacidadAlta }} o más cupos</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre del taller</th>
+            <th>Número de cupos</th>
+            <th>Categoría</th>
+            <th>Clasificación</th>
+            <th class="col-actions">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (taller of talleres; track taller.id) {
+            <tr>
+              <td class="cell-name">{{ taller.nombre }}</td>
+              <td>{{ taller.cupos }} cupos</td>
+              <td>{{ taller.categoria }}</td>
+              <td>
+                @if (taller.cupos >= umbralCapacidadAlta) {
+                  <span class="badge badge-alta">Capacidad alta</span>
+                } @else {
+                  <span class="badge badge-reducida">Capacidad reducida</span>
+                }
+              </td>
+              <td class="col-actions">
+                <button
+                  type="button"
+                  class="btn-eliminar"
+                  (click)="eliminarTaller(taller.id)"
+                >
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="empty-state">No hay talleres registrados</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card summary-card" aria-labelledby="titulo-resumen">
+    <h2 id="titulo-resumen">Resumen de oferta cultural</h2>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <span class="summary-label">Total</span>
+        <strong class="summary-value">{{ totalTalleres }}</strong>
+      </div>
+      <div class="summary-item summary-alta">
+        <span class="summary-label">Capacidad alta</span>
+        <strong class="summary-value">{{ totalCapacidadAlta }}</strong>
+      </div>
+      <div class="summary-item summary-reducida">
+        <span class="summary-label">Capacidad reducida</span>
+        <strong class="summary-value">{{ totalCapacidadReducida }}</strong>
+      </div>
+    </div>
+  </section>
+</main>

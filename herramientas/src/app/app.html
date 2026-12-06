@@ -1,0 +1,82 @@
+
+<h1>Control de herramientas</h1>
+
+<h2>Registrar herramienta</h2>
+
+<label>Nombre de la herramienta:</label>
+<input
+  type="text"
+  [(ngModel)]="nombre"
+  name="nombre"
+>
+
+<br><br>
+
+<label>Horas acumuladas:</label>
+<input
+  type="number"
+  [(ngModel)]="horas"
+  name="horas"
+  min="0"
+  step="1"
+>
+
+<br><br>
+
+<label>Área de uso:</label>
+
+<select [(ngModel)]="area" name="area">
+  <option value="">Seleccione un área</option>
+
+  @for (a of areas; track a) {
+    <option [value]="a">{{ a }}</option>
+  }
+</select>
+
+<br><br>
+
+<button (click)="registrar()">
+  Registrar
+</button>
+
+@if (mensaje !== '') {
+  <p>{{ mensaje }}</p>
+}
+
+<hr>
+
+<h2>Lista de herramientas</h2>
+
+@if (herramientas.length === 0) {
+  <p>No hay registros disponibles</p>
+}
+
+@for (herramienta of herramientas; track herramienta.id) {
+
+  <h3>{{ herramienta.nombre }}</h3>
+
+  <p>Horas: {{ herramienta.horas }}</p>
+
+  <p>Área: {{ herramienta.area }}</p>
+
+  @if (herramienta.horas >= 50) {
+    <p>Requiere revisión</p>
+  } @else {
+    <p>Uso normal</p>
+  }
+
+  <button (click)="eliminar(herramienta.id)">
+    Eliminar
+  </button>
+
+  <hr>
+
+}
+
+<h2>Resumen</h2>
+
+<p>Total de herramientas: {{ total }}</p>
+
+<p>Requieren revisión: {{ requierenRevision }}</p>
+
+<p>Uso normal: {{ usoNormal }}</p>

@@ -1,0 +1,90 @@
+
+<h1>Registro de materiales reciclables</h1>
+
+<h2>Registrar entrega</h2>
+
+<label>Nombre del responsable:</label>
+
+<input
+  type="text"
+  [(ngModel)]="nombre"
+  name="nombre"
+>
+
+<br><br>
+
+<label>Peso recolectado en kilogramos:</label>
+
+<input
+  type="number"
+  [(ngModel)]="peso"
+  name="peso"
+>
+
+<br><br>
+
+<label>Tipo de material:</label>
+
+<select [(ngModel)]="tipo" name="tipo">
+
+  <option value="">Seleccione un material</option>
+
+  @for (t of tipos; track t) {
+    <option [value]="t">{{ t }}</option>
+  }
+
+</select>
+
+<br><br>
+
+<button (click)="registrar()">
+  Registrar
+</button>
+
+@if (mensaje !== '') {
+  <p>{{ mensaje }}</p>
+}
+
+<hr>
+
+<h2>Lista de entregas</h2>
+
+@if (materiales.length === 0) {
+
+  <p>No hay registros disponibles</p>
+
+}
+
+@for (material of materiales; track material.id) {
+
+  <h3>{{ material.nombre }}</h3>
+
+  <p>Peso: {{ material.peso }} kg</p>
+
+  <p>Tipo: {{ material.tipo }}</p>
+
+  @if (material.peso >= 5) {
+
+    <p>Entrega grande</p>
+
+  } @else {
+
+    <p>Entrega pequeña</p>
+
+  }
+
+  <button (click)="eliminar(material.id)">
+    Eliminar
+  </button>
+
+  <hr>
+
+}
+
+<h2>Resumen</h2>
+
+<p>Total de entregas: {{ total }}</p>
+
+<p>Entrega grande: {{ entregaGrande }}</p>
+
+<p>Entrega pequeña: {{ entregaPequena }}</p>

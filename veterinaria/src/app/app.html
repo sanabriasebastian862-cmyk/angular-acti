@@ -1,0 +1,84 @@
+
+<h1>Registro de mascotas</h1>
+
+<h2>Registrar mascota</h2>
+
+<label>Nombre de la mascota:</label>
+
+<input
+  type="text"
+  [(ngModel)]="nombre"
+  name="nombre"
+>
+
+<br><br>
+
+<label>Peso en kilogramos:</label>
+
+<input
+  type="number"
+  [(ngModel)]="peso"
+  name="peso"
+>
+
+<br><br>
+
+<label>Especie:</label>
+
+<select [(ngModel)]="especie" name="especie">
+
+  <option value="">Seleccione una especie</option>
+
+  @for (e of especies; track e) {
+    <option [value]="e">{{ e }}</option>
+  }
+
+</select>
+
+<br><br>
+
+<button (click)="registrar()">
+  Registrar
+</button>
+
+@if (mensaje !== '') {
+  <p>{{ mensaje }}</p>
+}
+
+<hr>
+
+<h2>Lista de mascotas</h2>
+
+@if (mascotas.length === 0) {
+  <p>No hay registros disponibles</p>
+}
+
+@for (mascota of mascotas; track mascota.id) {
+
+  <h3>{{ mascota.nombre }}</h3>
+
+  <p>Peso: {{ mascota.peso }} kg</p>
+
+  <p>Especie: {{ mascota.especie }}</p>
+
+  @if (mascota.peso >= 10) {
+    <p>Mascota de peso alto</p>
+  } @else {
+    <p>Mascota de peso bajo</p>
+  }
+
+  <button (click)="eliminar(mascota.id)">
+    Eliminar
+  </button>
+
+  <hr>
+
+}
+
+<h2>Resumen</h2>
+
+<p>Total de mascotas: {{ total }}</p>
+
+<p>Mascota de peso alto: {{ pesoAlto }}</p>
+
+<p>Mascota de peso bajo: {{ pesoBajo }}</p>
